@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' 'unsafe-inline';">
+    <title>Uriel A. Llamas | Professional Profile</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* CSS Reset and Variables */
+        :root {
+            --primary-color: #0A2540;
+            --secondary-color: #C39A5C;
+            --bg-color: #F8F9FA;
+            --text-color: #333333;
+            --card-bg: #FFFFFF;
+            --transition-speed: 0.3s;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-color) 0%, #1A3A5A 100%);
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+            border-bottom: 5px solid var(--secondary-color);
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        .hero h2 {
+            font-weight: 300;
+            font-size: 1.5rem;
+            color: var(--secondary-color);
+            margin-bottom: 25px;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            font-size: 0.95rem;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 8px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .contact-info a {
+            color: white;
+            text-decoration: none;
+            transition: color var(--transition-speed);
+        }
+
+        .contact-info a:hover {
+            color: var(--secondary-color);
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1000px;
+            margin: -40px auto 40px auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .section {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            color: var(--primary-color);
+            font-size: 2rem;
+            margin-bottom: 25px;
+            border-bottom: 2px solid var(--secondary-color);
+            padding-bottom: 10px;
+            display: inline-block;
+        }
+
+        /* Interactive Accordion for Experience & Training */
+        .accordion {
+            background-color: var(--bg-color);
+            color: var(--primary-color);
+            cursor: pointer;
+            padding: 18px 25px;
+            width: 100%;
+            border: none;
+            text-align: left;
+            outline: none;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            transition: background-color var(--transition-speed);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .accordion:hover, .accordion.active {
+            background-color: #E9ECEF;
+            border-left-color: var(--secondary-color);
+        }
+
+        .accordion::after {
+            content: '\002B'; /* Plus sign */
+            font-size: 1.5rem;
+            color: var(--secondary-color);
+            font-weight: bold;
+        }
+
+        .accordion.active::after {
+            content: "\2212"; /* Minus sign */
+        }
+
+        .panel {
+            padding: 0 25px;
+            background-color: white;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out, padding 0.4s ease-out;
+            border-radius: 0 0 8px 8px;
+            margin-top: -10px;
+            margin-bottom: 15px;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.02);
+        }
+
+        .panel.show {
+            padding: 20px 25px;
+        }
+
+        .job-title {
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 5px;
+        }
+
+        .job-date {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+
+        ul {
+            list-style-type: none;
+        }
+
+        ul li {
+            position: relative;
+            padding-left: 20px;
+            margin-bottom: 10px;
+        }
+
+        ul li::before {
+            content: '■';
+            position: absolute;
+            left: 0;
+            color: var(--secondary-color);
+            font-size: 0.8rem;
+            top: 2px;
+        }
+
+        /* Grid for References */
+        .ref-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .ref-item {
+            background: var(--bg-color);
+            padding: 12px 15px;
+            border-radius: 6px;
+            font-weight: 600;
+            color: var(--primary-color);
+            border-left: 3px solid var(--secondary-color);
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .affirmation {
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+
+        .signature {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--primary-color);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .section { padding: 25px; }
+            .contact-info { flex-direction: column; text-align: center; gap: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="hero">
+        <h1>Uriel A. Llamas</h1>
+        <h2>Healthcare Operations & Customer Relations Professional</h2>
+        <div class="contact-info">
+            <span>📞 09206065120</span>
+            <span>✉️ urielallamas@gmail.com / alphamedassistance@gmail.com</span>
+            <span>🌐 <a href="https://www.facebook.com/urielllms/" target="_blank" rel="noopener noreferrer">Facebook Profile</a> <i>(Requires Login)</i></span>
+        </div>
+    </header>
+
+    <div class="container">
+        
+        <div class="section">
+            <h3 class="section-title">Professional Summary</h3>
+            <p>Dedicated and multi-faceted healthcare professional with extensive experience spanning clinical nursing, HMO operations, patient care, and marketing coordination. Proven track record of managing complex client relations, navigating healthcare benefits, and providing critical clinical support across diverse medical environments. Adept at bridging the gap between medical institutions, corporate clients, and patient needs.</p>
+        </div>
+
+        <div class="section">
+            <h3 class="section-title">Professional Experience</h3>
+            <p style="margin-bottom: 20px; color: #666; font-size: 0.9rem;"><i>Click on an organization to view roles and responsibilities.</i></p>
+
+            <button class="accordion">Analog Devices Inc. (Home Healthcare)</button>
+            <div class="panel">
+                <div class="job-title">Customer Care Officer</div>
+                <div class="job-date">February 2021 – May 2025 | Gateway, Brgy. Javalera, Gen. Trias, Cavite</div>
+                <ul>
+                    <li>Served as a dedicated, on-site Customer Care Officer deployed directly to Analog Devices Inc.</li>
+                    <li>Specialized in resolving complex Etiqa HMO-related concerns, ensuring seamless access to healthcare benefits for corporate employees.</li>
+                    <li>Provided comprehensive customer support, addressing inquiries, troubleshooting benefit disputes, and facilitating optimal solutions for employees' health maintenance needs.</li>
+                </ul>
+            </div>
+
+            <button class="accordion">San Jose Hospital and Medical Center Inc.</button>
+            <div class="panel">
+                <div class="job-title">Marketing and Sales Officer</div>
+                <div class="job-date">November 2015 – January 2019 | GMA, Cavite</div>
+                <div class="job-title" style="margin-top: 15px;">PhilHealth Officer</div>
+                <div class="job-date">June 2013 – June 2014</div>
+                <div class="job-title" style="margin-top: 15px;">OPD Nurse / Asst. Industrial Staff / Asst. HMO Staff</div>
+                <div class="job-date">2011 – 2012</div>
+                <ul>
+                    <li>Spearheaded marketing initiatives and managed sales operations to boost hospital visibility and patient acquisition.</li>
+                    <li>Oversaw PhilHealth claims, ensuring strict compliance with regulatory standards and accurate processing.</li>
+                    <li>Provided direct patient care in the Outpatient Department (OPD) while cross-functioning in HMO and Industrial departments.</li>
+                </ul>
+            </div>
+
+            <button class="accordion">Asia Medic Family Hospital and Medical Center Inc.</button>
+            <div class="panel">
+                <div class="job-title">Nursing Assistant (ER, Ward, Dialysis, OR)</div>
+                <div class="job-date">July 2019 – December 2019 | Dasmariñas</div>
+                <ul>
+                    <li>Delivered versatile clinical support across high-stress departments including the Emergency Room, Inpatient Wards, Dialysis Unit, and Operating Room.</li>
+                    <li>Assisted physicians and head nurses in executing critical patient care protocols.</li>
+                </ul>
+            </div>
+
+            <button class="accordion">Carmona Hospital and Medical Center Inc.</button>
+            <div class="panel">
+                <div class="job-title">HMO Officer</div>
+                <div class="job-date">February 2019 – May 2019 | Carmona, Cavite</div>
+                <ul>
+                    <li>Managed hospital-level HMO transactions, verified patient coverage, and liaised with various health maintenance organizations to ensure proper billing and approval of procedures.</li>
+                </ul>
+            </div>
+
+            <button class="accordion">Specialized Clinical & Freelance Roles</button>
+            <div class="panel">
+                <div class="job-date">Various Locations</div>
+                <ul>
+                    <li><strong>St. Michael Medical Hospital (Molino, Cavite):</strong> Private ENT Clinic Nurse</li>
+                    <li><strong>Health Index (Bacoor, Cavite):</strong> Private Nursing Assistant</li>
+                    <li><strong>Dasmariñas City Medical Center:</strong> Private Eye & ENT Clinic Nurse</li>
+                    <li><strong>St. Paul Hospital Cavite:</strong> Private Eye Clinic Nurse</li>
+                    <li><strong>Barchem Trading & Pest Control Services:</strong> Freelance Marketing Coordinator</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section">
+            <h3 class="section-title">Training & Seminars</h3>
+            
+            <button class="accordion">Medical & Clinical Training</button>
+            <div class="panel">
+                <ul>
+                    <li><strong>Hearing Test Seminar</strong> <br><span style="color:#666; font-size:0.9rem;">Manila Hearing Aid (November 2014)</span></li>
+                    <li><strong>Advance Cardiac Life Support, Disaster & First Aid Nursing</strong> <br><span style="color:#666; font-size:0.9rem;">University of Perpetual Help Gymnasium (Dec 6 & 8, 2010)</span></li>
+                    <li><strong>Tracheostomy and Thoracostomy Care</strong> <br><span style="color:#666; font-size:0.9rem;">Emilio Aguinaldo College (Sept 3, 2010)</span></li>
+                </ul>
+            </div>
+
+            <button class="accordion">Corporate & Marketing Training</button>
+            <div class="panel">
+                <ul>
+                    <li><strong>Marketing / Multi-level Marketing of First Vita Plus</strong> <br><span style="color:#666; font-size:0.9rem;">Grand Tower, Makati City (January 2013)</span></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section">
+            <h3 class="section-title">Educational Background</h3>
+            <ul>
+                <li><strong>Tertiary:</strong> Bachelor of Science in Nursing | University of Perpetual Help GMA Campus (2007 - 2011)</li>
+                <li><strong>Secondary:</strong> University of Perpetual Help GMA Campus (2003 - 2007)</li>
+                <li><strong>Primary:</strong> University of Perpetual Help GMA Campus (2002 - 2003)</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h3 class="section-title">Character References</h3>
+            <div class="ref-grid">
+                <div class="ref-item">Dr. Eduardo C. Dayacap</div>
+                <div class="ref-item">Dr. Edison Alberto</div>
+                <div class="ref-item">Dr. Eden Rodriguez</div>
+                <div class="ref-item">Dr. Dennis R. Costales</div>
+                <div class="ref-item">Dr. Mary Joy Ordanza</div>
+                <div class="ref-item">Dr. Joel Carlos</div>
+                <div class="ref-item">Dr. Rosel Quimboy</div>
+                <div class="ref-item">Dr. Renato Dario</div>
+                <div class="ref-item">Dr. Clarence Cordova</div>
+                <div class="ref-item">Dr. Albert Latumbo</div>
+                <div class="ref-item">Dr. George Castro</div>
+                <div class="ref-item">Dr. Jose Francisco</div>
+                <div class="ref-item">Dr. Mark Anthony Pablico</div>
+                <div class="ref-item">Dr. Albert Alegre</div>
+                <div class="ref-item">Dr. Rodante Calixterio</div>
+                <div class="ref-item">Atty. Teresa Ramirez</div>
+                <div class="ref-item">Atty. Oberlin Pastores</div>
+            </div>
+        </div>
+
+    </div>
+
+    <footer class="footer">
+        <p class="affirmation">"I hereby affirm that all the above information is true and correct to the best of my knowledge."</p>
+        <p class="signature">Uriel Llamas</p>
+    </footer>
+
+    <script>
+        // Security Note: 
+        // 1. A strict CSP (Content-Security-Policy) is defined in the <head> to prevent XSS.
+        // 2. Strict mode is enabled below.
+        // 3. We use safe DOM traversal to manipulate classes, rather than injecting dynamic raw HTML.
+        
+        "use strict";
+
+        document.addEventListener("DOMContentLoaded", function() {
+            // Select all accordion buttons
+            const accordions = document.querySelectorAll(".accordion");
+
+            accordions.forEach(function(acc) {
+                // Add click event listener to each accordion
+                acc.addEventListener("click", function() {
+                    // Toggle the active class for styling the button
+                    this.classList.toggle("active");
+
+                    // Get the corresponding panel element safely
+                    const panel = this.nextElementSibling;
+
+                    // Toggle panel visibility using max-height for smooth transition
+                    if (panel.style.maxHeight) {
+                        panel.style.maxHeight = null;
+                        panel.classList.remove("show");
+                    } else {
+                        // Dynamically set max-height based on content scroll height
+                        panel.style.maxHeight = panel.scrollHeight + 40 + "px"; // +40 for padding
+                        panel.classList.add("show");
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
